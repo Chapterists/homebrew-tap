@@ -3,12 +3,12 @@ class Olvido < Formula
   homepage "https://olvido.app"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/Chapterists/olvido-releases/releases/download/v0.23.2/olvido-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "81232102ac5e0f932686911e856502516499f8b0c242a7a27eb73d4db4428738"
+      url "https://github.com/Chapterists/olvido-releases/releases/download/v0.26.0/olvido-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "a78523bfc872a8d5acd28bff4800493e64c28062c6396d4dc99d7f3fac8a7440"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/Chapterists/olvido-releases/releases/download/v0.23.2/olvido-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "02e16ca3985a6eb111442676c17730cf7e9c76f8a4a33fc1b3c8c8f12210fbbc"
+      url "https://github.com/Chapterists/olvido-releases/releases/download/v0.26.0/olvido-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "38e892575feb75dba320f2c166c2192b85db34473df7e564bb9f42cbd692f2f8"
     end
   end
 
@@ -16,21 +16,6 @@ class Olvido < Formula
     "aarch64-apple-darwin": {},
     "x86_64-apple-darwin":  {},
   }.freeze
-
-  def target_triple
-    cpu = Hardware::CPU.arm? ? "aarch64" : "x86_64"
-    os = OS.mac? ? "apple-darwin" : "unknown-linux-gnu"
-
-    "#{cpu}-#{os}"
-  end
-
-  def install_binary_aliases!
-    BINARY_ALIASES[target_triple.to_sym].each do |source, dests|
-      dests.each do |dest|
-        bin.install_symlink bin/source.to_s => dest
-      end
-    end
-  end
 
   def install
     if OS.mac? && Hardware::CPU.arm?
@@ -40,7 +25,13 @@ class Olvido < Formula
       bin.install "olvido"
     end
 
-    install_binary_aliases!
+    cpu = Hardware::CPU.arm? ? "aarch64" : "x86_64"
+    os = OS.mac? ? "apple-darwin" : "unknown-linux-gnu"
+    BINARY_ALIASES[:"#{cpu}-#{os}"].each do |source, dests|
+      dests.each do |dest|
+        bin.install_symlink bin/source.to_s => dest
+      end
+    end
 
     # Homebrew will automatically install these, so we don't need to do that
     doc_files = Dir["README.*", "readme.*", "LICENSE", "LICENSE.*", "CHANGELOG.*"]
