@@ -3,12 +3,12 @@ class Olvido < Formula
   homepage "https://olvido.app"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/Chapterists/olvido-releases/releases/download/v0.55.0/olvido-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "9b3be649a12437b6f49bcef802b2881225de3ef847293cfb6129b426bd6d5622"
+      url "https://github.com/Chapterists/olvido-releases/releases/download/v0.60.0/olvido-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "db551aa7ab9f3ae3b67195022fa8a60b79346c1fa8994d070885193788959a5f"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/Chapterists/olvido-releases/releases/download/v0.55.0/olvido-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "4e8949131751a2efd6af00b4666f8744e3d101368eb7992d3c6652cf2ec0b03a"
+      url "https://github.com/Chapterists/olvido-releases/releases/download/v0.60.0/olvido-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "e1c53dfe681e8568f1f448158c6896b1b177baa2999e1f2363fbfc3f6d450675"
     end
   end
 
